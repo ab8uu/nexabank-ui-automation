@@ -1,0 +1,13 @@
+{
+  "transfer": [
+    { "key": "valid_small", "toAccount": "NEXA-0002-ALI", "amount": "50.00", "expected": "success", "message": "Transferred $50.00 to NEXA-0002-ALI." },
+    { "key": "valid_decimal", "toAccount": "NEXA-0003-ADMIN", "amount": "10.25", "expected": "success", "message": "Transferred $10.25 to NEXA-0003-ADMIN." },
+    { "key": "insufficient", "toAccount": "NEXA-0002-ALI", "amount": "999999", "expected": "failure", "message": "Insufficient funds." },
+    { "key": "negative", "toAccount": "NEXA-0002-ALI", "amount": "-5", "expected": "failure", "message": "Amount must be positive." },
+    { "key": "zero", "toAccount": "NEXA-0002-ALI", "amount": "0", "expected": "failure", "message": "Amount must be positive." },
+    { "key": "non_numeric", "toAccount": "NEXA-0002-ALI", "amount": "ten", "expected": "failure", "message": "Amount must be positive." },
+    { "key": "unknown_account", "toAccount": "NEXA-9999-NOBODY", "amount": "10", "expected": "failure", "message": "Destination account not found." },
+    { "key": "own_account", "toAccount": "NEXA-0001-ZARA", "amount": "10", "expected": "failure", "message": "Cannot transfer to your own account." },
+    { "key": "missing_account", "toAccount": "", "amount": "10", "expected": "failure", "message": "Destination account is required." }
+  ]
+}

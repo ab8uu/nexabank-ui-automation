@@ -1,0 +1,42 @@
+{
+  "name": "nexabank-ui-automation",
+  "version": "1.0.0",
+  "description": "BDD Web UI test automation framework (Playwright + Cucumber + Allure) for the NexaBank web app",
+  "scripts": {
+    "app:start": "node scripts/start-app.js",
+    "db:reset": "node scripts/reset-db.js",
+    "data:excel": "node scripts/generate-excel.js",
+    "data:redis": "node scripts/seed-redis.js",
+    "pretest": "npm run db:reset && npm run data:redis",
+    "test": "cucumber-js",
+    "test:smoke": "cucumber-js -p smoke",
+    "test:ci": "cucumber-js -p ci",
+    "test:chromium": "cross-env BROWSER=chromium cucumber-js",
+    "test:firefox": "cross-env BROWSER=firefox cucumber-js",
+    "test:webkit": "cross-env BROWSER=webkit cucumber-js",
+    "test:mobile": "cross-env DEVICE=\"Pixel 7\" cucumber-js",
+    "test:headed": "cross-env HEADLESS=false SLOW_MO=200 cucumber-js",
+    "report:generate": "allure generate allure-results --clean -o allure-report",
+    "report:open": "allure open allure-report",
+    "report": "npm run report:generate && npm run report:open",
+    "clean": "node -e \"['allure-results','allure-report','reports'].forEach(d=>require('fs').rmSync(d,{recursive:true,force:true}))\""
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "@playwright/test": "^1.65.1",
+    "allure-commandline": "^2.46.2",
+    "allure-cucumberjs": "^3.15.0",
+    "cross-env": "^10.1.0",
+    "dotenv": "^18.0.10",
+    "exceljs": "^4.4.0",
+    "mysql2": "^3.24.6",
+    "redis": "^6.4.0"
+  }
+}

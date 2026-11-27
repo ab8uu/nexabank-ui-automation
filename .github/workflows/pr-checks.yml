@@ -1,0 +1,69 @@
+name: PR Checks
+
+# Fast feedback on every pull request: validates that every Gherkin step has a
+# matching step definition (dry run) and runs the @smoke suite on Chromium.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  dry-run:
+    name: Gherkin / step definition check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Dry run (fails on undefined or ambiguous steps)
+        run: npx cucumber-js --dry-run --strict --format summary
+
+  smoke:
+    name: Smoke tests (chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -proot"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+      redis:
+        image: redis:7
+        ports: ['6379:6379']
+    env:
+      DB_PASS: root
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql, mbstring
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run db:reset && npm run data:redis
+      - name: Start NexaBank
+        run: |
+          nohup npm run app:start > app.log 2>&1 &
+          npx --yes wait-on -t 30000 http-get://127.0.0.1:8080/index.php
+      - run: npx cucumber-js -p smoke --format summary
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: smoke-evidence
+          path: |
+            allure-results
+            reports
+            app.log
