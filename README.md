@@ -26,7 +26,7 @@ The system under test is **NexaBank**, a PHP/MySQL online-banking web app includ
 
 | Tool | Version | Notes |
 |---|---|---|
-| Node.js | 18+ | runs the framework |
+| Node.js | 22+ | runs the framework |
 | PHP | 8.x with `pdo_mysql` | runs NexaBank (MAMP/XAMPP PHP is fine — the launcher enables `pdo_mysql` automatically) |
 | MySQL | 5.7+ / 8.x | app database **and** DB test-data source |
 | Redis | 6+ | Redis test-data source (`docker run -d -p 6379:6379 redis:7` works) |

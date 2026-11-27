@@ -53,7 +53,7 @@ Manual run: **Actions → UI Tests → Run workflow**, optionally with a tag exp
 
 Pipeline for each browser:
 ```
-checkout → PHP 8.3 + Node 20 → npm ci → install browser → reset MySQL + seed Redis
+checkout → PHP 8.3 + Node 22 → npm ci → install browser → reset MySQL + seed Redis
         → start NexaBank → cucumber-js -p ci (1 retry) → upload results
                                      ↓
                     report job: merge results → allure generate → gh-pages
