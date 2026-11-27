@@ -3,7 +3,7 @@
 ![UI Tests](../../actions/workflows/ui-tests.yml/badge.svg)
 
 A BDD Web UI test automation framework built with **Playwright**, **Cucumber (Gherkin)** and **Allure**,
-using the **Page Object Model**, with test data from **Excel, MySQL, Redis and JSON**.
+using the **Page Object Model**, with test data from **Excel, MySQL and Redis**.
 The system under test is **NexaBank**, a PHP/MySQL online-banking web app included in [`app/`](app/).
 
 > Software Testing — Project Phase 2: *Building a UI Test Automation Solution*
@@ -17,14 +17,14 @@ The system under test is **NexaBank**, a PHP/MySQL online-banking web app includ
 
 | Requirement (from the brief) | Where it is implemented |
 |---|---|
-| Web UI automation, multiple browsers/platforms | Playwright via [`BrowserFactory`](src/core/BrowserFactory.js) — chromium, firefox, webkit, installed Chrome/Edge/Firefox, mobile emulation |
+| Web UI automation, multiple browsers/platforms | Playwright via [`BrowserFactory`](src/core/BrowserFactory.js) — chromium, firefox, webkit; CI runs all three |
 | Gherkin + BDD tool | Cucumber.js, [`features/*.feature`](features/) |
 | Scenario Outline / data-driven | Every feature file; Examples tables + external data sources |
 | Allure reporting | `allure-cucumberjs` reporter, screenshots/HTML/logs on failure, one merged report per CI run |
-| Data from Excel, Database, Redis | [`src/data/`](src/data/) — `ExcelDataSource`, `DatabaseDataSource`, `RedisDataSource` (+ `JsonDataSource`) |
+| Data from Excel, Database, Redis | [`src/data/`](src/data/) — `ExcelDataSource`, `DatabaseDataSource`, `RedisDataSource` |
 | Page Object Model | [`src/pages/`](src/pages/) |
 | Example tests (login, search, forms) | Login, registration, search, transfer, support, navigation — 76 scenarios |
-| GitHub workflows, run on every merge | [`.github/workflows/`](.github/workflows/) — runs on push to `main`, PRs, nightly, manual |
+| GitHub workflows, run on every merge | [`.github/workflows/`](.github/workflows/) — runs on every push to `main` (every merge) and on PRs |
 | Documentation | This README + [`docs/`](docs/) |
 
 ---
@@ -65,7 +65,6 @@ Run tests in another:
 npm test                          # full suite (resets DB + Redis first), chromium headless
 npm run test:smoke                # @smoke scenarios only
 npm run test:firefox              # or test:webkit / test:chromium
-npm run test:mobile               # Pixel 7 emulation
 npm run test:headed               # watch the browser, slowed down
 
 npx cucumber-js features/search.feature              # one feature
@@ -82,12 +81,11 @@ All settings are environment variables (or `.env`) — see [`.env.example`](.env
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `BROWSER` | `chromium` | `chromium`, `firefox`, `webkit` (Playwright builds), or `chrome`, `edge`, `moz-firefox` (browsers installed on the machine) |
+| `BROWSER` | `chromium` | `chromium`, `firefox`, `webkit` |
 | `HEADLESS` | `true` | show the browser when `false` |
-| `DEVICE` | – | Playwright device name for mobile emulation, e.g. `iPhone 13` |
 | `BASE_URL` | `http://127.0.0.1:8080` | point the suite at any deployed NexaBank |
-| `SCREENSHOT_ON_PASS` / `RECORD_VIDEO` / `RECORD_TRACE` | `false` | extra evidence |
-| `DB_*`, `REDIS_URL`, `EXCEL_FILE`, `JSON_FILE` | see file | data sources |
+| `SCREENSHOT_ON_PASS` | `false` | screenshot after every step (failures always get one) |
+| `DB_*`, `REDIS_URL`, `EXCEL_FILE` | see file | data sources |
 
 ## 4. Reports
 
@@ -112,12 +110,12 @@ ST-Project/
 ├── features/                 # Gherkin feature files (what is tested)
 ├── src/
 │   ├── config/config.js      # env-driven configuration
-│   ├── core/BrowserFactory.js# browser/device creation
+│   ├── core/BrowserFactory.js# browser creation
 │   ├── pages/                # Page Object Model (+ components/NavBar, PageManager)
-│   ├── data/                 # DataManager + Excel/DB/Redis/JSON data sources
+│   ├── data/                 # DataManager + Excel/DB/Redis data sources
 │   ├── steps/                # step definitions (glue: Gherkin -> page objects)
 │   └── support/              # Cucumber World + hooks (lifecycle, evidence)
-├── test-data/                # test-data.xlsx, test-data.json, redis-seed.json
+├── test-data/                # test-data.xlsx, redis-seed.json
 ├── scripts/                  # start app, reset DB, seed Redis, build Excel
 ├── docs/                     # architecture, writing tests, GitHub guide
 ├── .github/                  # CI workflows, PR + issue templates

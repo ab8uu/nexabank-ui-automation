@@ -5,14 +5,12 @@ const config = require('../config/config');
 const ExcelDataSource = require('./sources/ExcelDataSource');
 const DatabaseDataSource = require('./sources/DatabaseDataSource');
 const RedisDataSource = require('./sources/RedisDataSource');
-const JsonDataSource = require('./sources/JsonDataSource');
 
 const FACTORIES = {
   excel: () => new ExcelDataSource(config.excelFile),
   db: () => new DatabaseDataSource(config.db),
   database: () => new DatabaseDataSource(config.db),
   redis: () => new RedisDataSource(config.redisUrl),
-  json: () => new JsonDataSource(config.jsonFile),
 };
 
 class DataManager {

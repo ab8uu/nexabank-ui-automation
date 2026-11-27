@@ -28,8 +28,7 @@ Before({ tags: '@resetdb' }, async function () {
 });
 
 Before(async function (scenario) {
-  this.context = await newContext(browser, 'reports/videos');
-  if (config.trace) await this.context.tracing.start({ screenshots: true, snapshots: true });
+  this.context = await newContext(browser);
   this.page = await this.context.newPage();
   this.page.setDefaultTimeout(config.defaultTimeout);
   this.pages = new PageManager(this.page);
@@ -38,7 +37,7 @@ Before(async function (scenario) {
   this.page.on('console', (msg) => msg.type() === 'error' && this.consoleErrors.push(msg.text()));
   // Any alert/confirm is recorded (an unexpected one would indicate injected script).
   this.page.on('dialog', async (dialog) => { this.dialogs.push(dialog.message()); await dialog.dismiss(); });
-  this.log(`Browser: ${config.browser}${config.device ? ` (${config.device})` : ''} | Scenario: ${scenario.pickle.name}`);
+  this.log(`Browser: ${config.browser} | Scenario: ${scenario.pickle.name}`);
 });
 
 AfterStep(async function ({ result }) {
@@ -55,11 +54,6 @@ After(async function (scenario) {
     this.attach(await this.page.content(), 'text/html');
     if (this.consoleErrors.length) this.attach(this.consoleErrors.join('\n'), 'text/plain');
   }
-  if (this.context && config.trace) {
-    const file = path.join('reports', 'traces', `${scenario.pickle.id}.zip`);
-    await this.context.tracing.stop({ path: file });
-    if (failed) this.attach(fs.readFileSync(file), 'application/zip');
-  }
   if (this.context) await this.context.close();
 });
 
@@ -70,7 +64,6 @@ function writeAllureEnvironment(browserVersion) {
     Browser: config.browser,
     'Browser.Version': browserVersion,
     Headless: config.headless,
-    Device: config.device || 'Desktop',
     'Base.URL': config.baseUrl,
     'Node.Version': process.version,
     OS: `${process.platform}`,

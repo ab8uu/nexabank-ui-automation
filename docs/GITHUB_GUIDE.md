@@ -3,18 +3,10 @@
 ## Repository setup (once)
 1. Create a **private** repository and add your group partner as a collaborator.
 2. Push the project to `main`.
-3. **Settings → Actions → General → Workflow permissions:** set to *Read and write* (the report job pushes to `gh-pages`).
 
 ### Team rule: everything goes through a pull request
 We don't push directly to `main`. Every change, however small, is made on a branch and merged through a
-PR that your partner has approved and that has green checks. (Branch protection would enforce this, but
-it needs GitHub Pro for private repositories, so we follow the rule by agreement.)
-
-### Optional (needs GitHub Pro, free with the GitHub Student Developer Pack)
-- **Branch protection** (Settings → Branches → Add rule for `main`): require a PR with 1 approval and
-  the `Gherkin / step definition check` and `Smoke tests (chromium)` status checks.
-- **GitHub Pages** (Settings → Pages → source `gh-pages`): publishes the latest Allure report at
-  `https://<user>.github.io/<repo>/`. Without it, download the report from the run's **allure-report** artifact.
+PR that your partner has approved and that has green checks.
 
 ## Task tracking with issues
 - Break the work into issues using the **Test task** template, for example "Search feature tests", "Redis data source" or "CI workflow".
@@ -52,14 +44,12 @@ Commit messages should be short and imperative: `Add Excel-driven search scenari
 | Workflow | Trigger | What it does |
 |---|---|---|
 | `pr-checks.yml` | every PR into `main` | step-definition dry run + smoke tests |
-| `ui-tests.yml` | **every push to `main`, so every merged branch**, PRs, nightly at 02:00, manual | full suite on **chromium, firefox and webkit** in parallel. MySQL and Redis run as service containers. The Allure results are merged into one report, uploaded as the **allure-report** artifact (and pushed to `gh-pages`, ready if Pages is enabled) |
-
-Manual run: **Actions → UI Tests → Run workflow**, optionally with a tag expression such as `@smoke`.
+| `ui-tests.yml` | **every push to `main`, so every merged branch**, and every PR | full suite on **chromium, firefox and webkit** in parallel. MySQL and Redis run as service containers. The Allure results are merged into one report, uploaded as the **allure-report** artifact |
 
 Pipeline for each browser:
 ```
 checkout → PHP 8.3 + Node 22 → npm ci → install browser → reset MySQL + seed Redis
         → start NexaBank → cucumber-js -p ci (1 retry) → upload results
                                      ↓
-                    report job: merge results → allure generate → gh-pages
+                    report job: merge results → allure generate → upload report
 ```

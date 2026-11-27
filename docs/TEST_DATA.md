@@ -5,10 +5,9 @@ records, and each record is found by its `key` column (or `case_name` for the da
 
 | Source | Name in Gherkin | Dataset = | File / location | Used by |
 |---|---|---|---|---|
-| Excel | `"excel"` | sheet name | `test-data/test-data.xlsx` (`Login`, `Registration`, `Search`) | login, registration, search |
+| Excel | `"excel"` | sheet name | `test-data/test-data.xlsx` (`Login`, `Registration`, `Search`, `Users`, `Support`) | login, registration, search, user accounts, support |
 | MySQL | `"db"` | table name | `test_login_data` table, created by `app/db/schema.sql` | login |
 | Redis | `"redis"` | dataset name | loaded from `test-data/redis-seed.json` by `npm run data:redis` | transfer |
-| JSON | `"json"` | top-level key | `test-data/test-data.json` (`users`, `support`) | user accounts, support |
 
 ## Excel
 - The first row holds the headers. Every later row is one record. Testers can edit the workbook in Excel.

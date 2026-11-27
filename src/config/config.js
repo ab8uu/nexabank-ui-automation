@@ -14,10 +14,7 @@ module.exports = {
     width: Number(process.env.VIEWPORT_WIDTH || 1280),
     height: Number(process.env.VIEWPORT_HEIGHT || 800),
   },
-  device: process.env.DEVICE || '', // e.g. "iPhone 13" or "Pixel 7" for mobile emulation
   screenshotOnPass: bool(process.env.SCREENSHOT_ON_PASS, false),
-  video: bool(process.env.RECORD_VIDEO, false),
-  trace: bool(process.env.RECORD_TRACE, false),
 
   db: {
     host: process.env.DB_HOST || '127.0.0.1',
@@ -28,5 +25,4 @@ module.exports = {
   },
   redisUrl: process.env.REDIS_URL || 'redis://127.0.0.1:6379',
   excelFile: process.env.EXCEL_FILE || 'test-data/test-data.xlsx',
-  jsonFile: process.env.JSON_FILE || 'test-data/test-data.json',
 };

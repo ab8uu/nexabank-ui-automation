@@ -14,7 +14,6 @@
     "test:chromium": "cross-env BROWSER=chromium cucumber-js",
     "test:firefox": "cross-env BROWSER=firefox cucumber-js",
     "test:webkit": "cross-env BROWSER=webkit cucumber-js",
-    "test:mobile": "cross-env DEVICE=\"Pixel 7\" cucumber-js",
     "test:headed": "cross-env HEADLESS=false SLOW_MO=200 cucumber-js",
     "report:generate": "allure generate allure-results --clean -o allure-report",
     "report:open": "allure open allure-report",

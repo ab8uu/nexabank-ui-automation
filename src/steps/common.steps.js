@@ -11,7 +11,7 @@ When('I open the {string} page directly', async function (name) {
 });
 
 Given('I am logged in as {string}', async function (userKey) {
-  const user = await this.data.get('json', 'users', userKey);
+  const user = await this.data.get('excel', 'Users', userKey);
   this.scenarioData.user = user;
   await this.pages.login.open();
   await this.pages.login.login(user.username, user.password);
@@ -19,7 +19,7 @@ Given('I am logged in as {string}', async function (userKey) {
 });
 
 When('I log in as {string}', async function (userKey) {
-  const user = await this.data.get('json', 'users', userKey);
+  const user = await this.data.get('excel', 'Users', userKey);
   await this.pages.login.open();
   await this.pages.login.login(user.username, user.password);
   await expect(this.pages.dashboard.heading).toBeVisible();

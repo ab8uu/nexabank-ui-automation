@@ -4,11 +4,11 @@ Feature: Support messages
   I want to contact support
   So that staff can help me with my account
 
-  @data-json
+  @data-excel
   Scenario Outline: Submit the support form - <case>
     Given I am logged in as "ali"
     And I am on the support page
-    When I submit a support message using "<case>" from the "json" dataset "support"
+    When I submit a support message using "<case>" from the "excel" dataset "Support"
     Then the support outcome should match the dataset
 
     Examples:
