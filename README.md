@@ -8,6 +8,13 @@ The system under test is **NexaBank**, a PHP/MySQL online-banking web app includ
 
 > Software Testing — Project Phase 2: *Building a UI Test Automation Solution*
 
+**Group members**
+
+| Name | Roll no. | GitHub |
+|---|---|---|
+| Abdul Rehman | 23F-3004 | [@ab8uu](https://github.com/ab8uu) |
+| Mahad Ashraf | 23F-3007 | [@MahadAsh](https://github.com/MahadAsh) |
+
 | Requirement (from the brief) | Where it is implemented |
 |---|---|
 | Web UI automation, multiple browsers/platforms | Playwright via [`BrowserFactory`](src/core/BrowserFactory.js) — chromium, firefox, webkit, installed Chrome/Edge/Firefox, mobile emulation |
@@ -86,6 +93,7 @@ All settings are environment variables (or `.env`) — see [`.env.example`](.env
 
 | Report | Location |
 |---|---|
+| **Example report** | [`docs/sample-report/index.html`](docs/sample-report/index.html): a full run (76 scenarios, chromium). Download and open it in a browser, no server needed |
 | **Allure** (main) | `npm run report` → generates `allure-report/` and opens it |
 | Cucumber HTML | `reports/cucumber-report.html` |
 | Cucumber JSON | `reports/cucumber-report.json` |
