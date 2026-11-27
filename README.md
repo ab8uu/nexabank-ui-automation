@@ -13,7 +13,7 @@ The system under test is **NexaBank**, a PHP/MySQL online-banking web app includ
 | Web UI automation, multiple browsers/platforms | Playwright via [`BrowserFactory`](src/core/BrowserFactory.js) — chromium, firefox, webkit, installed Chrome/Edge/Firefox, mobile emulation |
 | Gherkin + BDD tool | Cucumber.js, [`features/*.feature`](features/) |
 | Scenario Outline / data-driven | Every feature file; Examples tables + external data sources |
-| Allure reporting | `allure-cucumberjs` reporter, screenshots/HTML/logs on failure, trend history on GitHub Pages |
+| Allure reporting | `allure-cucumberjs` reporter, screenshots/HTML/logs on failure, one merged report per CI run |
 | Data from Excel, Database, Redis | [`src/data/`](src/data/) — `ExcelDataSource`, `DatabaseDataSource`, `RedisDataSource` (+ `JsonDataSource`) |
 | Page Object Model | [`src/pages/`](src/pages/) |
 | Example tests (login, search, forms) | Login, registration, search, transfer, support, navigation — 76 scenarios |
@@ -89,7 +89,7 @@ All settings are environment variables (or `.env`) — see [`.env.example`](.env
 | **Allure** (main) | `npm run report` → generates `allure-report/` and opens it |
 | Cucumber HTML | `reports/cucumber-report.html` |
 | Cucumber JSON | `reports/cucumber-report.json` |
-| CI | Allure report published to **GitHub Pages** (`gh-pages` branch) on every merge to `main`; also downloadable as a workflow artifact |
+| CI | merged 3-browser Allure report, downloadable from each workflow run (**allure-report** artifact) |
 
 The Allure report shows pass/fail per feature, step-by-step logs, the test-data record each
 data-driven case used, the browser/environment, and — on failure — a full-page screenshot, the page
