@@ -3,8 +3,10 @@
 const { chromium, firefox, webkit, devices } = require('@playwright/test');
 const config = require('../config/config');
 
-const ENGINES = { chromium, chrome: chromium, edge: chromium, firefox, webkit, safari: webkit };
-const CHANNELS = { chrome: 'chrome', edge: 'msedge' };
+// "chrome", "edge" and "moz-firefox" drive the browsers installed on the machine
+// (moz-firefox = stock Firefox over WebDriver BiDi) instead of Playwright's builds.
+const ENGINES = { chromium, chrome: chromium, edge: chromium, firefox, 'moz-firefox': firefox, webkit, safari: webkit };
+const CHANNELS = { chrome: 'chrome', edge: 'msedge', 'moz-firefox': 'moz-firefox' };
 
 async function launchBrowser(name = config.browser) {
   const engine = ENGINES[name];

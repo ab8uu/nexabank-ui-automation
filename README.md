@@ -10,7 +10,7 @@ The system under test is **NexaBank**, a PHP/MySQL online-banking web app includ
 
 | Requirement (from the brief) | Where it is implemented |
 |---|---|
-| Web UI automation, multiple browsers/platforms | Playwright via [`BrowserFactory`](src/core/BrowserFactory.js) — chromium, firefox, webkit, chrome, edge, mobile emulation |
+| Web UI automation, multiple browsers/platforms | Playwright via [`BrowserFactory`](src/core/BrowserFactory.js) — chromium, firefox, webkit, installed Chrome/Edge/Firefox, mobile emulation |
 | Gherkin + BDD tool | Cucumber.js, [`features/*.feature`](features/) |
 | Scenario Outline / data-driven | Every feature file; Examples tables + external data sources |
 | Allure reporting | `allure-cucumberjs` reporter, screenshots/HTML/logs on failure, trend history on GitHub Pages |
@@ -75,7 +75,7 @@ All settings are environment variables (or `.env`) — see [`.env.example`](.env
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `BROWSER` | `chromium` | `chromium`, `firefox`, `webkit`, `chrome`, `edge` |
+| `BROWSER` | `chromium` | `chromium`, `firefox`, `webkit` (Playwright builds), or `chrome`, `edge`, `moz-firefox` (browsers installed on the machine) |
 | `HEADLESS` | `true` | show the browser when `false` |
 | `DEVICE` | – | Playwright device name for mobile emulation, e.g. `iPhone 13` |
 | `BASE_URL` | `http://127.0.0.1:8080` | point the suite at any deployed NexaBank |
