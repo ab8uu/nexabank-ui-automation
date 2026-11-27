@@ -53,6 +53,8 @@ See [TEST_DATA.md](TEST_DATA.md).
 | `@data-excel` / `@data-db` / `@data-redis` / `@data-json` | which data source the scenario uses |
 | `@resetdb` | changes data, so the DB is reset before the scenario |
 | `@wip` | work in progress, excluded from the `regression` profile |
+| `@mobile` | mobile-experience scenarios |
+| `@device:<Name>` | run this scenario on a Playwright device, underscores for spaces: `@device:Pixel_7`, `@device:iPhone_13` |
 
 ## 2. Add the step definition (only if the step is new)
 

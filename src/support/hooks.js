@@ -27,8 +27,16 @@ Before({ tags: '@resetdb' }, async function () {
   await resetDatabase();
 });
 
+// A scenario can pick its own device with a tag like @device:Pixel_7
+// (underscores stand for spaces in the Playwright device name).
+function deviceFromTags(scenario) {
+  const tag = scenario.pickle.tags.map((t) => t.name).find((n) => n.startsWith('@device:'));
+  return tag ? tag.slice('@device:'.length).replace(/_/g, ' ') : config.device;
+}
+
 Before(async function (scenario) {
-  this.context = await newContext(browser, 'reports/videos');
+  this.device = deviceFromTags(scenario);
+  this.context = await newContext(browser, 'reports/videos', this.device);
   if (config.trace) await this.context.tracing.start({ screenshots: true, snapshots: true });
   this.page = await this.context.newPage();
   this.page.setDefaultTimeout(config.defaultTimeout);
@@ -38,7 +46,7 @@ Before(async function (scenario) {
   this.page.on('console', (msg) => msg.type() === 'error' && this.consoleErrors.push(msg.text()));
   // Any alert/confirm is recorded (an unexpected one would indicate injected script).
   this.page.on('dialog', async (dialog) => { this.dialogs.push(dialog.message()); await dialog.dismiss(); });
-  this.log(`Browser: ${config.browser}${config.device ? ` (${config.device})` : ''} | Scenario: ${scenario.pickle.name}`);
+  this.log(`Browser: ${config.browser}${this.device ? ` (${this.device})` : ''} | Scenario: ${scenario.pickle.name}`);
 });
 
 AfterStep(async function ({ result }) {

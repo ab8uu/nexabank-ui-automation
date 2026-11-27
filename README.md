@@ -84,7 +84,7 @@ All settings are environment variables (or `.env`) — see [`.env.example`](.env
 |---|---|---|
 | `BROWSER` | `chromium` | `chromium`, `firefox`, `webkit` (Playwright builds), or `chrome`, `edge`, `moz-firefox` (browsers installed on the machine) |
 | `HEADLESS` | `true` | show the browser when `false` |
-| `DEVICE` | – | Playwright device name for mobile emulation, e.g. `iPhone 13` |
+| `DEVICE` | – | Playwright device name for mobile emulation of the whole run, e.g. `iPhone 13`. Single scenarios can use a `@device:Pixel_7` tag instead |
 | `BASE_URL` | `http://127.0.0.1:8080` | point the suite at any deployed NexaBank |
 | `SCREENSHOT_ON_PASS` / `RECORD_VIDEO` / `RECORD_TRACE` | `false` | extra evidence |
 | `DB_*`, `REDIS_URL`, `EXCEL_FILE`, `JSON_FILE` | see file | data sources |

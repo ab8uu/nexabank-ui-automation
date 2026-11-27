@@ -16,12 +16,25 @@ async function launchBrowser(name = config.browser) {
   return engine.launch({ headless: config.headless, slowMo: config.slowMo, channel: CHANNELS[name] });
 }
 
-async function newContext(browser, videoDir) {
-  const deviceOptions = config.device ? devices[config.device] : null;
-  if (config.device && !deviceOptions) throw new Error(`Unknown DEVICE "${config.device}"`);
+/** Playwright device descriptor, adjusted for engines that can't emulate everything. */
+function deviceOptions(deviceName, browserName) {
+  const descriptor = devices[deviceName];
+  if (!descriptor) throw new Error(`Unknown device "${deviceName}" (see Playwright's device list)`);
+  const options = { ...descriptor };
+  // Firefox has no mobile emulation mode; it still gets the viewport, user agent and scale.
+  if (ENGINES[browserName] === firefox) delete options.isMobile;
+  return options;
+}
+
+/**
+ * @param browser    launched browser
+ * @param videoDir   where to record videos (when RECORD_VIDEO=true)
+ * @param deviceName optional per-scenario device; falls back to the DEVICE setting
+ */
+async function newContext(browser, videoDir, deviceName = config.device) {
   return browser.newContext({
     baseURL: config.baseUrl,
-    ...(deviceOptions || { viewport: config.viewport }),
+    ...(deviceName ? deviceOptions(deviceName, config.browser) : { viewport: config.viewport }),
     ...(config.video && videoDir ? { recordVideo: { dir: videoDir } } : {}),
   });
 }

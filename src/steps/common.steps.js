@@ -50,6 +50,15 @@ Then('the page title should contain {string}', async function (text) {
   await expect(this.page).toHaveTitle(new RegExp(text));
 });
 
+Then('the page should fit the screen width', async function () {
+  // No horizontal scrolling: content must not be wider than the viewport.
+  const { scrollWidth, innerWidth } = await this.page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    innerWidth: window.innerWidth,
+  }));
+  expect(scrollWidth).toBeLessThanOrEqual(innerWidth);
+});
+
 Then('no dialog should have been opened', async function () {
   expect(this.dialogs).toEqual([]);
 });
