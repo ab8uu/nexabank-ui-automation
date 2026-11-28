@@ -1,0 +1,1 @@
+Test data (excel:Registration): {"key":"weak_password","username":"weakpass","fullName":"Weak Pass","email":"weak@nexabank.test","password":"short","confirmPassword":"short","expectedError":"Password must be at least 8 characters and contain a letter and a digit."}

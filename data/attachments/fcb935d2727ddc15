@@ -1,0 +1,1 @@
+Test data (excel:Registration): {"key":"short_username","username":"ab","fullName":"Short Name","email":"short@nexabank.test","password":"Secret123","confirmPassword":"Secret123","expectedError":"Username must be 3-20 letters, digits or underscores."}

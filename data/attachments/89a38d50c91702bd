@@ -1,0 +1,1 @@
+Browser: chromium | Scenario: Transfer without a CSRF token is rejected

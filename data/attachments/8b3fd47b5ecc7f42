@@ -1,0 +1,1 @@
+Test data (excel:Registration): {"key":"missing_name","username":"noname","fullName":"","email":"noname@nexabank.test","password":"Secret123","confirmPassword":"Secret123","expectedError":"Full name is required."}

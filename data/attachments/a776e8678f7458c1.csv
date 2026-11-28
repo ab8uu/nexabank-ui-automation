@@ -1,0 +1,10 @@
+case
+valid_small
+valid_decimal
+insufficient
+negative
+zero
+non_numeric
+unknown_account
+own_account
+missing_account

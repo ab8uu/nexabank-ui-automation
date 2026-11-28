@@ -1,0 +1,1 @@
+[{"values":["chromium"],"name":"Browser"},{"values":["159.0.8154.6"],"name":"Browser.Version"},{"values":["true"],"name":"Headless"},{"values":["Desktop"],"name":"Device"},{"values":["http://127.0.0.1:8080"],"name":"Base.URL"},{"values":["v22.23.5"],"name":"Node.Version"},{"values":["linux"],"name":"OS"}]

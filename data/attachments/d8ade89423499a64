@@ -1,0 +1,1 @@
+Test data (redis:transfer): {"key":"valid_decimal","toAccount":"NEXA-0003-ADMIN","amount":"10.25","expected":"success","message":"Transferred $10.25 to NEXA-0003-ADMIN."}

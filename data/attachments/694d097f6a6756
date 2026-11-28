@@ -1,0 +1,1 @@
+Test data (redis:transfer): {"key":"non_numeric","toAccount":"NEXA-0002-ALI","amount":"ten","expected":"failure","message":"Amount must be positive."}

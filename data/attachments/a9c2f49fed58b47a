@@ -1,0 +1,1 @@
+Test data (json:support): {"key":"transfer_query","subject":"Transfer","body":"A transfer is still pending.","expected":"success","message":"Message sent to support."}

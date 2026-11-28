@@ -1,0 +1,1 @@
+Test data (json:support): {"key":"card_query","subject":"Card","body":"My card was declined at a shop.","expected":"success","message":"Message sent to support."}

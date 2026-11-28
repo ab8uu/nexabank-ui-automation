@@ -1,0 +1,1 @@
+Browser: webkit | Scenario: Transfer without a CSRF token is rejected

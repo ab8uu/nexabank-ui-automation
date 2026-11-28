@@ -1,0 +1,1 @@
+Test data (redis:transfer): {"key":"valid_small","toAccount":"NEXA-0002-ALI","amount":"50.00","expected":"success","message":"Transferred $50.00 to NEXA-0002-ALI."}

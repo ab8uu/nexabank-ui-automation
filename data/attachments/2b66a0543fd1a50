@@ -1,0 +1,1 @@
+Test data (redis:transfer): {"key":"insufficient","toAccount":"NEXA-0002-ALI","amount":"999999","expected":"failure","message":"Insufficient funds."}

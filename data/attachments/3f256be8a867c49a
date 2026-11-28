@@ -1,0 +1,1 @@
+Test data (excel:Registration): {"key":"bad_email","username":"bademail","fullName":"Bad Email","email":"not-an-email","password":"Secret123","confirmPassword":"Secret123","expectedError":"Enter a valid email address."}

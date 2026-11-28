@@ -1,0 +1,1 @@
+Test data (redis:transfer): {"key":"own_account","toAccount":"NEXA-0001-ZARA","amount":"10","expected":"failure","message":"Cannot transfer to your own account."}

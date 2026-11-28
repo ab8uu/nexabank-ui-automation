@@ -1,0 +1,1 @@
+Test data (excel:Registration): {"key":"duplicate","username":"zara","fullName":"Zara Again","email":"zara2@nexabank.test","password":"Secret123","confirmPassword":"Secret123","expectedError":"Username is already taken."}
