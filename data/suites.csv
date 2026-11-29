@@ -1,229 +1,229 @@
 "DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
 "As a NexaBank customer
   I want to sign in securely
-  So that I can manage my account","661","Data-driven login from Excel - valid_admin","","2026-11-28","passed","2026-11-28","","","",""
-"As a customer
-  I want to send money to another NexaBank account
-  So that I can pay people","868","Data-driven transfers from Redis - valid_decimal","","2026-11-28","passed","2026-11-28","","","",""
-"As a NexaBank customer
-  I want to sign in securely
-  So that I can manage my account","728","Data-driven login from Excel - valid_zara","","2026-11-28","passed","2026-11-28","","","",""
-"As a NexaBank customer
-  I want to sign in securely
-  So that I can manage my account","389","Protected pages redirect anonymous users to login","","2026-11-28","passed","2026-11-28","","","",""
-"As a NexaBank customer
-  I want to sign in securely
-  So that I can manage my account","649","Data-driven login from Excel - wrong_password","","2026-11-28","passed","2026-11-28","","","",""
-"As a NexaBank customer
-  I want to sign in securely
-  So that I can manage my account","647","Data-driven login from Excel - case_sensitive_password","","2026-11-28","passed","2026-11-28","","","",""
+  So that I can manage my account","603","Login is rejected for invalid input (inline examples)","","2026-11-29","passed","2026-11-29","","","",""
 "As a logged-in customer
   I want to search my transactions
-  So that I can find specific payments quickly","879","Search results match the database","","2026-11-28","passed","2026-11-28","","","",""
-"As a new visitor
-  I want to open a NexaBank account online
-  So that I can start banking without visiting a branch","650","Registration validation from Excel - no_digit_password","","2026-11-28","passed","2026-11-28","","","",""
-"As a new visitor
-  I want to open a NexaBank account online
-  So that I can start banking without visiting a branch","666","Registration validation from Excel - missing_name","","2026-11-28","passed","2026-11-28","","","",""
-"As a customer
-  I want to send money to another NexaBank account
-  So that I can pay people","899","Data-driven transfers from Redis - insufficient","","2026-11-28","passed","2026-11-28","","","",""
-"As a customer
-  I want to send money to another NexaBank account
-  So that I can pay people","873","Data-driven transfers from Redis - negative","","2026-11-28","passed","2026-11-28","","","",""
-"As a NexaBank customer
-  I want to sign in securely
-  So that I can manage my account","578","Data-driven login from the database - unknown user","","2026-11-28","passed","2026-11-28","","","",""
-"As a NexaBank customer
-  I want to sign in securely
-  So that I can manage my account","586","Login is rejected for invalid input (inline examples)","","2026-11-28","passed","2026-11-28","","","",""
-"As a customer
-  I want to send money to another NexaBank account
-  So that I can pay people","1123","Transfer appears in the recipient's history","","2026-11-28","passed","2026-11-28","","","",""
-"As a new visitor
-  I want to open a NexaBank account online
-  So that I can start banking without visiting a branch","941","Register a new account and sign in with it","","2026-11-28","passed","2026-11-28","","","",""
-"As a NexaBank customer
-  I want to sign in securely
-  So that I can manage my account","597","Login is rejected for invalid input (inline examples)","","2026-11-28","passed","2026-11-28","","","",""
-"As a signed-in user
-  I want consistent navigation
-  So that I can reach every feature available to my role","770","Navigation links depend on the user's role - zara","","2026-11-28","passed","2026-11-28","","","",""
-"As a logged-in customer
-  I want to search my transactions
-  So that I can find specific payments quickly","1017","Data-driven search from Excel - bill_all","","2026-11-28","passed","2026-11-28","","","",""
-"As a NexaBank customer
-  I want to sign in securely
-  So that I can manage my account","706","Data-driven login from the database - customer ali","","2026-11-28","passed","2026-11-28","","","",""
-"As a customer
-  I want to send money to another NexaBank account
-  So that I can pay people","875","Data-driven transfers from Redis - unknown_account","","2026-11-28","passed","2026-11-28","","","",""
-"As a NexaBank customer
-  I want to sign in securely
-  So that I can manage my account","445","Protected pages redirect anonymous users to login","","2026-11-28","passed","2026-11-28","","","",""
-"As a signed-in user
-  I want consistent navigation
-  So that I can reach every feature available to my role","841","Each navigation link opens its page - Support","","2026-11-28","passed","2026-11-28","","","",""
-"As a customer
-  I want to send money to another NexaBank account
-  So that I can pay people","880","Data-driven transfers from Redis - zero","","2026-11-28","passed","2026-11-28","","","",""
-"As a signed-in user
-  I want consistent navigation
-  So that I can reach every feature available to my role","679","Navigation links depend on the user's role - ali","","2026-11-28","passed","2026-11-28","","","",""
-"As a customer
-  I want to send money to another NexaBank account
-  So that I can pay people","896","Data-driven transfers from Redis - non_numeric","","2026-11-28","passed","2026-11-28","","","",""
+  So that I can find specific payments quickly","841","Data-driven search from Excel - grocery_debit","","2026-11-29","passed","2026-11-29","","","",""
 "As a customer
   I want to contact support
-  So that staff can help me with my account","1004","Submit the support form - no_subject","","2026-11-28","passed","2026-11-28","","","",""
+  So that staff can help me with my account","1015","Submit the support form - no_subject","","2026-11-29","passed","2026-11-29","","","",""
 "As a customer
   I want to send money to another NexaBank account
-  So that I can pay people","986","Data-driven transfers from Redis - valid_small","","2026-11-28","passed","2026-11-28","","","",""
-"As a logged-in customer
-  I want to search my transactions
-  So that I can find specific payments quickly","844","Data-driven search from Excel - grocery_debit","","2026-11-28","passed","2026-11-28","","","",""
-"As a customer
-  I want to contact support
-  So that staff can help me with my account","1315","Admin sees a customer's message in the inbox","","2026-11-28","passed","2026-11-28","","","",""
+  So that I can pay people","867","Data-driven transfers from Redis - insufficient","","2026-11-29","passed","2026-11-29","","","",""
 "As a NexaBank customer
   I want to sign in securely
-  So that I can manage my account","521","Protected pages redirect anonymous users to login","","2026-11-28","passed","2026-11-28","","","",""
-"As a signed-in user
-  I want consistent navigation
-  So that I can reach every feature available to my role","729","Each navigation link opens its page - Dashboard","","2026-11-28","passed","2026-11-28","","","",""
-"As a new visitor
-  I want to open a NexaBank account online
-  So that I can start banking without visiting a branch","678","Registration validation from Excel - weak_password","","2026-11-28","passed","2026-11-28","","","",""
+  So that I can manage my account","2691","Successful login with valid credentials","","2026-11-29","passed","2026-11-29","","","",""
 "As a NexaBank customer
   I want to sign in securely
-  So that I can manage my account","565","Data-driven login from Excel - empty_username","","2026-11-28","passed","2026-11-28","","","",""
-"As a new visitor
-  I want to open a NexaBank account online
-  So that I can start banking without visiting a branch","659","Registration validation from Excel - short_username","","2026-11-28","passed","2026-11-28","","","",""
+  So that I can manage my account","593","Data-driven login from the database - unknown user","","2026-11-29","passed","2026-11-29","","","",""
 "As a logged-in customer
   I want to search my transactions
-  So that I can find specific payments quickly","839","Data-driven search from Excel - grocery_all","","2026-11-28","passed","2026-11-28","","","",""
-"As a customer
-  I want to contact support
-  So that staff can help me with my account","866","Submit the support form - card_query","","2026-11-28","passed","2026-11-28","","","",""
-"As a new visitor
-  I want to open a NexaBank account online
-  So that I can start banking without visiting a branch","664","Registration validation from Excel - mismatch","","2026-11-28","passed","2026-11-28","","","",""
+  So that I can find specific payments quickly","787","Search term is rendered as text, not HTML","","2026-11-29","passed","2026-11-29","","","",""
 "As a customer
   I want to send money to another NexaBank account
-  So that I can pay people","747","Transfer without a CSRF token is rejected","","2026-11-28","passed","2026-11-28","","","",""
-"As a logged-in customer
-  I want to search my transactions
-  So that I can find specific payments quickly","830","Filter search results by type (inline examples)","","2026-11-28","passed","2026-11-28","","","",""
-"As a customer
-  I want to send money to another NexaBank account
-  So that I can pay people","860","Data-driven transfers from Redis - missing_account","","2026-11-28","passed","2026-11-28","","","",""
-"As a logged-in customer
-  I want to search my transactions
-  So that I can find specific payments quickly","903","Data-driven search from Excel - no_match","","2026-11-28","passed","2026-11-28","","","",""
+  So that I can pay people","904","Data-driven transfers from Redis - unknown_account","","2026-11-29","passed","2026-11-29","","","",""
 "As a NexaBank customer
   I want to sign in securely
-  So that I can manage my account","668","Login is rejected for invalid input (inline examples)","","2026-11-28","passed","2026-11-28","","","",""
+  So that I can manage my account","649","Data-driven login from Excel - valid_admin","","2026-11-29","passed","2026-11-29","","","",""
+"As a signed-in user
+  I want consistent navigation
+  So that I can reach every feature available to my role","658","Navigation links depend on the user's role - ali","","2026-11-29","passed","2026-11-29","","","",""
 "As a new visitor
   I want to open a NexaBank account online
-  So that I can start banking without visiting a branch","661","Valid fields are kept after a validation error","","2026-11-28","passed","2026-11-28","","","",""
-"As a NexaBank customer
-  I want to sign in securely
-  So that I can manage my account","671","Data-driven login from the database - customer zara","","2026-11-28","passed","2026-11-28","","","",""
+  So that I can start banking without visiting a branch","674","Registration validation from Excel - no_digit_password","","2026-11-29","passed","2026-11-29","","","",""
 "As a signed-in user
   I want consistent navigation
-  So that I can reach every feature available to my role","669","Dashboard shows the right account details - admin","","2026-11-28","passed","2026-11-28","","","",""
-"As a signed-in user
-  I want consistent navigation
-  So that I can reach every feature available to my role","688","Dashboard shows the right account details - zara","","2026-11-28","passed","2026-11-28","","","",""
-"As a logged-in customer
-  I want to search my transactions
-  So that I can find specific payments quickly","856","Customers only see their own transactions","","2026-11-28","passed","2026-11-28","","","",""
-"As a logged-in customer
-  I want to search my transactions
-  So that I can find specific payments quickly","844","Filter search results by type (inline examples)","","2026-11-28","passed","2026-11-28","","","",""
-"As a signed-in user
-  I want consistent navigation
-  So that I can reach every feature available to my role","676","Dashboard shows the right account details - ali","","2026-11-28","passed","2026-11-28","","","",""
-"As a NexaBank customer
-  I want to sign in securely
-  So that I can manage my account","3947","Successful login with valid credentials","","2026-11-28","passed","2026-11-28","","","",""
+  So that I can reach every feature available to my role","681","Each navigation link opens its page - Transfer","","2026-11-29","passed","2026-11-29","","","",""
 "As a new visitor
   I want to open a NexaBank account online
-  So that I can start banking without visiting a branch","664","Registration validation from Excel - bad_email","","2026-11-28","passed","2026-11-28","","","",""
-"As a NexaBank customer
-  I want to sign in securely
-  So that I can manage my account","688","Data-driven login from the database - wrong password","","2026-11-28","passed","2026-11-28","","","",""
-"As a NexaBank customer
-  I want to sign in securely
-  So that I can manage my account","473","Protected pages redirect anonymous users to login","","2026-11-28","passed","2026-11-28","","","",""
-"As a signed-in user
-  I want consistent navigation
-  So that I can reach every feature available to my role","644","Navigation links depend on the user's role - admin","","2026-11-28","passed","2026-11-28","","","",""
-"As a logged-in customer
-  I want to search my transactions
-  So that I can find specific payments quickly","848","Data-driven search from Excel - grocery_credit","","2026-11-28","passed","2026-11-28","","","",""
-"As a logged-in customer
-  I want to search my transactions
-  So that I can find specific payments quickly","811","Search term is rendered as text, not HTML","","2026-11-28","passed","2026-11-28","","","",""
-"As a signed-in user
-  I want consistent navigation
-  So that I can reach every feature available to my role","725","Each navigation link opens its page - Search","","2026-11-28","passed","2026-11-28","","","",""
+  So that I can start banking without visiting a branch","647","Registration validation from Excel - duplicate","","2026-11-29","passed","2026-11-29","","","",""
+"As a customer
+  I want to send money to another NexaBank account
+  So that I can pay people","885","Data-driven transfers from Redis - valid_decimal","","2026-11-29","passed","2026-11-29","","","",""
 "As a customer
   I want to contact support
-  So that staff can help me with my account","887","Submit the support form - empty_body","","2026-11-28","passed","2026-11-28","","","",""
-"As a NexaBank customer
-  I want to sign in securely
-  So that I can manage my account","476","Protected pages redirect anonymous users to login","","2026-11-28","passed","2026-11-28","","","",""
+  So that staff can help me with my account","912","Submit the support form - card_query","","2026-11-29","passed","2026-11-29","","","",""
 "As a logged-in customer
   I want to search my transactions
-  So that I can find specific payments quickly","849","Search with no matches shows an empty state","","2026-11-28","passed","2026-11-28","","","",""
+  So that I can find specific payments quickly","1279","Data-driven search from Excel - grocery_all","","2026-11-29","passed","2026-11-29","","","",""
 "As a NexaBank customer
   I want to sign in securely
-  So that I can manage my account","587","Login is rejected for invalid input (inline examples)","","2026-11-28","passed","2026-11-28","","","",""
-"As a NexaBank customer
-  I want to sign in securely
-  So that I can manage my account","889","User can log out","","2026-11-28","passed","2026-11-28","","","",""
-"As a logged-in customer
-  I want to search my transactions
-  So that I can find specific payments quickly","815","Data-driven search from Excel - salary_all","","2026-11-28","passed","2026-11-28","","","",""
-"As a logged-in customer
-  I want to search my transactions
-  So that I can find specific payments quickly","869","Search returns matching transactions","","2026-11-28","passed","2026-11-28","","","",""
-"As a customer
-  I want to contact support
-  So that staff can help me with my account","887","Submit the support form - transfer_query","","2026-11-28","passed","2026-11-28","","","",""
+  So that I can manage my account","505","Protected pages redirect anonymous users to login","","2026-11-29","passed","2026-11-29","","","",""
 "As a new visitor
   I want to open a NexaBank account online
-  So that I can start banking without visiting a branch","661","Registration validation from Excel - duplicate","","2026-11-28","passed","2026-11-28","","","",""
-"As a customer
-  I want to send money to another NexaBank account
-  So that I can pay people","856","Data-driven transfers from Redis - own_account","","2026-11-28","passed","2026-11-28","","","",""
-"As a logged-in customer
-  I want to search my transactions
-  So that I can find specific payments quickly","1077","Filter search results by type (inline examples)","","2026-11-28","passed","2026-11-28","","","",""
-"As a customer
-  I want to send money to another NexaBank account
-  So that I can pay people","863","Successful transfer updates both balances","","2026-11-28","passed","2026-11-28","","","",""
-"As a customer
-  I want to contact support
-  So that staff can help me with my account","754","Customers cannot open the admin inbox","","2026-11-28","passed","2026-11-28","","","",""
+  So that I can start banking without visiting a branch","683","Registration validation from Excel - mismatch","","2026-11-29","passed","2026-11-29","","","",""
 "As a signed-in user
   I want consistent navigation
-  So that I can reach every feature available to my role","698","Welcome message from the URL fragment is shown as plain text","","2026-11-28","passed","2026-11-28","","","",""
+  So that I can reach every feature available to my role","734","Each navigation link opens its page - Search","","2026-11-29","passed","2026-11-29","","","",""
+"As a new visitor
+  I want to open a NexaBank account online
+  So that I can start banking without visiting a branch","1012","Registration validation from Excel - short_username","","2026-11-29","passed","2026-11-29","","","",""
+"As a customer
+  I want to send money to another NexaBank account
+  So that I can pay people","908","Data-driven transfers from Redis - non_numeric","","2026-11-29","passed","2026-11-29","","","",""
 "As a logged-in customer
   I want to search my transactions
-  So that I can find specific payments quickly","827","Data-driven search from Excel - case_insensitive","","2026-11-28","passed","2026-11-28","","","",""
+  So that I can find specific payments quickly","840","Filter search results by type (inline examples)","","2026-11-29","passed","2026-11-29","","","",""
 "As a signed-in user
   I want consistent navigation
-  So that I can reach every feature available to my role","733","Each navigation link opens its page - Transfer","","2026-11-28","passed","2026-11-28","","","",""
-"As a NexaBank customer
-  I want to sign in securely
-  So that I can manage my account","558","Data-driven login from Excel - empty_password","","2026-11-28","passed","2026-11-28","","","",""
-"As a NexaBank customer
-  I want to sign in securely
-  So that I can manage my account","585","Data-driven login from the database - sql injection","","2026-11-28","passed","2026-11-28","","","",""
+  So that I can reach every feature available to my role","637","Dashboard shows the right account details - admin","","2026-11-29","passed","2026-11-29","","","",""
+"As a signed-in user
+  I want consistent navigation
+  So that I can reach every feature available to my role","742","Each navigation link opens its page - Dashboard","","2026-11-29","passed","2026-11-29","","","",""
 "As a customer
   I want to contact support
-  So that staff can help me with my account","906","Submit the support form - html_payload","","2026-11-28","passed","2026-11-28","","","",""
+  So that staff can help me with my account","857","Submit the support form - empty_body","","2026-11-29","passed","2026-11-29","","","",""
+"As a logged-in customer
+  I want to search my transactions
+  So that I can find specific payments quickly","847","Filter search results by type (inline examples)","","2026-11-29","passed","2026-11-29","","","",""
+"As a new visitor
+  I want to open a NexaBank account online
+  So that I can start banking without visiting a branch","953","Register a new account and sign in with it","","2026-11-29","passed","2026-11-29","","","",""
+"As a customer
+  I want to contact support
+  So that staff can help me with my account","1192","Admin sees a customer's message in the inbox","","2026-11-29","passed","2026-11-29","","","",""
+"As a customer
+  I want to contact support
+  So that staff can help me with my account","722","Customers cannot open the admin inbox","","2026-11-29","passed","2026-11-29","","","",""
+"As a logged-in customer
+  I want to search my transactions
+  So that I can find specific payments quickly","866","Search returns matching transactions","","2026-11-29","passed","2026-11-29","","","",""
+"As a customer
+  I want to contact support
+  So that staff can help me with my account","871","Submit the support form - html_payload","","2026-11-29","passed","2026-11-29","","","",""
+"As a logged-in customer
+  I want to search my transactions
+  So that I can find specific payments quickly","807","Data-driven search from Excel - salary_all","","2026-11-29","passed","2026-11-29","","","",""
+"As a signed-in user
+  I want consistent navigation
+  So that I can reach every feature available to my role","650","Navigation links depend on the user's role - admin","","2026-11-29","passed","2026-11-29","","","",""
+"As a NexaBank customer
+  I want to sign in securely
+  So that I can manage my account","539","Login is rejected for invalid input (inline examples)","","2026-11-29","passed","2026-11-29","","","",""
+"As a signed-in user
+  I want consistent navigation
+  So that I can reach every feature available to my role","783","Each navigation link opens its page - Support","","2026-11-29","passed","2026-11-29","","","",""
+"As a NexaBank customer
+  I want to sign in securely
+  So that I can manage my account","635","Data-driven login from Excel - case_sensitive_password","","2026-11-29","passed","2026-11-29","","","",""
+"As a customer
+  I want to contact support
+  So that staff can help me with my account","872","Submit the support form - transfer_query","","2026-11-29","passed","2026-11-29","","","",""
+"As a logged-in customer
+  I want to search my transactions
+  So that I can find specific payments quickly","815","Data-driven search from Excel - bill_all","","2026-11-29","passed","2026-11-29","","","",""
+"As a new visitor
+  I want to open a NexaBank account online
+  So that I can start banking without visiting a branch","656","Registration validation from Excel - missing_name","","2026-11-29","passed","2026-11-29","","","",""
+"As a new visitor
+  I want to open a NexaBank account online
+  So that I can start banking without visiting a branch","683","Valid fields are kept after a validation error","","2026-11-29","passed","2026-11-29","","","",""
+"As a logged-in customer
+  I want to search my transactions
+  So that I can find specific payments quickly","864","Search with no matches shows an empty state","","2026-11-29","passed","2026-11-29","","","",""
+"As a logged-in customer
+  I want to search my transactions
+  So that I can find specific payments quickly","855","Filter search results by type (inline examples)","","2026-11-29","passed","2026-11-29","","","",""
+"As a NexaBank customer
+  I want to sign in securely
+  So that I can manage my account","604","Data-driven login from Excel - empty_password","","2026-11-29","passed","2026-11-29","","","",""
+"As a NexaBank customer
+  I want to sign in securely
+  So that I can manage my account","680","Data-driven login from the database - customer ali","","2026-11-29","passed","2026-11-29","","","",""
+"As a customer
+  I want to send money to another NexaBank account
+  So that I can pay people","908","Successful transfer updates both balances","","2026-11-29","passed","2026-11-29","","","",""
+"As a logged-in customer
+  I want to search my transactions
+  So that I can find specific payments quickly","796","Data-driven search from Excel - grocery_credit","","2026-11-29","passed","2026-11-29","","","",""
+"As a logged-in customer
+  I want to search my transactions
+  So that I can find specific payments quickly","822","Data-driven search from Excel - case_insensitive","","2026-11-29","passed","2026-11-29","","","",""
+"As a new visitor
+  I want to open a NexaBank account online
+  So that I can start banking without visiting a branch","693","Registration validation from Excel - bad_email","","2026-11-29","passed","2026-11-29","","","",""
+"As a logged-in customer
+  I want to search my transactions
+  So that I can find specific payments quickly","823","Data-driven search from Excel - no_match","","2026-11-29","passed","2026-11-29","","","",""
+"As a signed-in user
+  I want consistent navigation
+  So that I can reach every feature available to my role","645","Dashboard shows the right account details - ali","","2026-11-29","passed","2026-11-29","","","",""
+"As a customer
+  I want to send money to another NexaBank account
+  So that I can pay people","830","Data-driven transfers from Redis - zero","","2026-11-29","passed","2026-11-29","","","",""
+"As a customer
+  I want to send money to another NexaBank account
+  So that I can pay people","890","Data-driven transfers from Redis - negative","","2026-11-29","passed","2026-11-29","","","",""
+"As a customer
+  I want to send money to another NexaBank account
+  So that I can pay people","852","Data-driven transfers from Redis - own_account","","2026-11-29","passed","2026-11-29","","","",""
+"As a customer
+  I want to send money to another NexaBank account
+  So that I can pay people","879","Data-driven transfers from Redis - missing_account","","2026-11-29","passed","2026-11-29","","","",""
+"As a NexaBank customer
+  I want to sign in securely
+  So that I can manage my account","634","Data-driven login from Excel - wrong_password","","2026-11-29","passed","2026-11-29","","","",""
+"As a signed-in user
+  I want consistent navigation
+  So that I can reach every feature available to my role","642","Dashboard shows the right account details - zara","","2026-11-29","passed","2026-11-29","","","",""
+"As a signed-in user
+  I want consistent navigation
+  So that I can reach every feature available to my role","688","Welcome message from the URL fragment is shown as plain text","","2026-11-29","passed","2026-11-29","","","",""
+"As a logged-in customer
+  I want to search my transactions
+  So that I can find specific payments quickly","814","Customers only see their own transactions","","2026-11-29","passed","2026-11-29","","","",""
+"As a customer
+  I want to send money to another NexaBank account
+  So that I can pay people","1133","Transfer appears in the recipient's history","","2026-11-29","passed","2026-11-29","","","",""
+"As a customer
+  I want to send money to another NexaBank account
+  So that I can pay people","958","Data-driven transfers from Redis - valid_small","","2026-11-29","passed","2026-11-29","","","",""
+"As a NexaBank customer
+  I want to sign in securely
+  So that I can manage my account","808","Data-driven login from the database - wrong password","","2026-11-29","passed","2026-11-29","","","",""
+"As a NexaBank customer
+  I want to sign in securely
+  So that I can manage my account","506","Protected pages redirect anonymous users to login","","2026-11-29","passed","2026-11-29","","","",""
+"As a NexaBank customer
+  I want to sign in securely
+  So that I can manage my account","693","Data-driven login from Excel - valid_zara","","2026-11-29","passed","2026-11-29","","","",""
+"As a NexaBank customer
+  I want to sign in securely
+  So that I can manage my account","592","Data-driven login from the database - sql injection","","2026-11-29","passed","2026-11-29","","","",""
+"As a signed-in user
+  I want consistent navigation
+  So that I can reach every feature available to my role","765","Navigation links depend on the user's role - zara","","2026-11-29","passed","2026-11-29","","","",""
+"As a NexaBank customer
+  I want to sign in securely
+  So that I can manage my account","544","Data-driven login from Excel - empty_username","","2026-11-29","passed","2026-11-29","","","",""
+"As a NexaBank customer
+  I want to sign in securely
+  So that I can manage my account","469","Protected pages redirect anonymous users to login","","2026-11-29","passed","2026-11-29","","","",""
+"As a customer
+  I want to send money to another NexaBank account
+  So that I can pay people","767","Transfer without a CSRF token is rejected","","2026-11-29","passed","2026-11-29","","","",""
+"As a NexaBank customer
+  I want to sign in securely
+  So that I can manage my account","1439","User can log out","","2026-11-29","passed","2026-11-29","","","",""
+"As a logged-in customer
+  I want to search my transactions
+  So that I can find specific payments quickly","806","Search results match the database","","2026-11-29","passed","2026-11-29","","","",""
+"As a NexaBank customer
+  I want to sign in securely
+  So that I can manage my account","404","Protected pages redirect anonymous users to login","","2026-11-29","passed","2026-11-29","","","",""
+"As a new visitor
+  I want to open a NexaBank account online
+  So that I can start banking without visiting a branch","643","Registration validation from Excel - weak_password","","2026-11-29","passed","2026-11-29","","","",""
+"As a NexaBank customer
+  I want to sign in securely
+  So that I can manage my account","422","Protected pages redirect anonymous users to login","","2026-11-29","passed","2026-11-29","","","",""
+"As a NexaBank customer
+  I want to sign in securely
+  So that I can manage my account","547","Login is rejected for invalid input (inline examples)","","2026-11-29","passed","2026-11-29","","","",""
+"As a NexaBank customer
+  I want to sign in securely
+  So that I can manage my account","660","Data-driven login from the database - customer zara","","2026-11-29","passed","2026-11-29","","","",""
+"As a NexaBank customer
+  I want to sign in securely
+  So that I can manage my account","576","Login is rejected for invalid input (inline examples)","","2026-11-29","passed","2026-11-29","","","",""
