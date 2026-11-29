@@ -58,6 +58,7 @@ Feature: User login
       | customer ali   |
       | wrong password |
       | unknown user   |
+      | sql injection  |
 
   @data-redis
   Scenario Outline: Data-driven login from Redis - <case>
@@ -69,7 +70,6 @@ Feature: User login
       | valid_ali      |
       | wrong_password |
       | unknown_user   |
-      | sql injection  |
 
   @security
   Scenario Outline: Protected pages redirect anonymous users to login
