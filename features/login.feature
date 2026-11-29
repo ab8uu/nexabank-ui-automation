@@ -60,6 +60,17 @@ Feature: User login
       | unknown user   |
       | sql injection  |
 
+  @data-redis
+  Scenario Outline: Data-driven login from Redis - <case>
+    When I log in using "<case>" from the "redis" dataset "login"
+    Then the login outcome should match the expected result
+
+    Examples:
+      | case           |
+      | valid_ali      |
+      | wrong_password |
+      | unknown_user   |
+
   @security
   Scenario Outline: Protected pages redirect anonymous users to login
     When I open the "<page>" page directly

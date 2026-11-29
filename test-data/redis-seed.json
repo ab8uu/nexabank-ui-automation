@@ -1,4 +1,9 @@
 {
+  "login": [
+    { "key": "valid_ali", "username": "ali", "password": "Hunter2!", "expected": "success", "message": "Hello, Ali Ahmed" },
+    { "key": "wrong_password", "username": "zara", "password": "nope", "expected": "failure", "message": "Invalid credentials." },
+    { "key": "unknown_user", "username": "ghost", "password": "Password123", "expected": "failure", "message": "Invalid credentials." }
+  ],
   "transfer": [
     { "key": "valid_small", "toAccount": "NEXA-0002-ALI", "amount": "50.00", "expected": "success", "message": "Transferred $50.00 to NEXA-0002-ALI." },
     { "key": "valid_decimal", "toAccount": "NEXA-0003-ADMIN", "amount": "10.25", "expected": "success", "message": "Transferred $10.25 to NEXA-0003-ADMIN." },

@@ -7,7 +7,7 @@ records, and each record is found by its `key` column (or `case_name` for the da
 |---|---|---|---|---|
 | Excel | `"excel"` | sheet name | `test-data/test-data.xlsx` (`Login`, `Registration`, `Search`, `Users`, `Support`) | login, registration, search, user accounts, support |
 | MySQL | `"db"` | table name | `test_login_data` table, created by `app/db/schema.sql` | login |
-| Redis | `"redis"` | dataset name | loaded from `test-data/redis-seed.json` by `npm run data:redis` | transfer |
+| Redis | `"redis"` | dataset name | loaded from `test-data/redis-seed.json` by `npm run data:redis` (`login`, `transfer`) | login, transfer |
 
 ## Excel
 - The first row holds the headers. Every later row is one record. Testers can edit the workbook in Excel.
