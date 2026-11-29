@@ -17,6 +17,6 @@ Closes #<!-- issue number -->
 
 ## Checklist
 - [ ] Locators live in page objects only (no selectors in step definitions)
-- [ ] New test data added to the right source (Excel / DB / Redis / JSON)
+- [ ] New test data added to the right source (Excel / DB / Redis)
 - [ ] State-changing scenarios are tagged `@resetdb`
 - [ ] Docs updated if behaviour or usage changed

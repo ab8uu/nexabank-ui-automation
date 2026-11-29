@@ -45,7 +45,7 @@ Then('the dashboard should list a transaction {string}', async function (descrip
 });
 
 Then('the dashboard should show the account number and balance for {string}', async function (userKey) {
-  const user = await this.data.get('json', 'users', userKey);
+  const user = await this.data.get('excel', 'Users', userKey);
   await expect(this.pages.dashboard.accountNumber).toHaveText(user.account);
   expect(await this.pages.dashboard.balanceValue()).toBeCloseTo(Number(user.balance), 2);
 });

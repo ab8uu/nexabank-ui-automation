@@ -9,7 +9,7 @@
           │
  Page objects                   src/pages/*.js              HOW to interact with each page
           │                     src/data/DataManager.js     WHERE test data comes from
- Playwright                     src/core/BrowserFactory.js  WHICH browser/device
+ Playwright                     src/core/BrowserFactory.js  WHICH browser
           │
  NexaBank (PHP + MySQL)         app/
 ```
@@ -36,22 +36,22 @@ independent of styling and text, so redesigns and copy changes don't break tests
 - Scenarios are written in business language so non-developers (e.g. a product owner) can review them.
 - **Scenario Outline** is used in every feature: both with inline Examples (small fixed sets) and with
   **external datasets** — the Examples table lists only *case keys*, and the step loads the full record
-  from Excel/DB/Redis/JSON. That keeps feature files readable while data lives where testers manage it.
+  from Excel/DB/Redis. That keeps feature files readable while data lives where testers manage it.
 - Tags (`@smoke`, `@security`, `@data-excel`, `@resetdb`, feature tags) drive selective runs and CI profiles.
 
 ### Data sources — Strategy pattern (`src/data/`)
 Every source implements the same two methods, `getAll(dataset)` and `close()`. `DataManager` chooses
-the adapter by name (`"excel"`, `"db"`, `"redis"`, `"json"`), caches datasets for the run, and offers
+the adapter by name (`"excel"`, `"db"`, `"redis"`), caches datasets for the run, and offers
 `get(source, dataset, key)`. Steps don't know or care where data lives, so switching a scenario from
 Excel to Redis is a one-word change in the feature file. Adding a source (CSV, an API, MongoDB) means one
 new class and one line in `FACTORIES`. `DatabaseDataSource` also exposes `query()` so tests can check the
 UI against the real database (e.g. balances after a transfer).
 
 ### Browser factory & configuration
-All runtime choices (browser, headless, device, timeouts, URLs, credentials) come from environment
+All runtime choices (browser, headless, timeouts, URLs, credentials) come from environment
 variables via `src/config/config.js`. The same code runs locally, against a staging URL, or in a CI
-matrix — no code edits. `BrowserFactory` maps names to Playwright engines/channels and supports
-device emulation for mobile coverage.
+matrix — no code edits. `BrowserFactory` maps the name to a Playwright engine
+(chromium, firefox, webkit).
 
 ### Test isolation
 - **One browser per run, one fresh `BrowserContext` per scenario** — fast startup, but no cookies or
@@ -61,9 +61,9 @@ device emulation for mobile coverage.
 
 ### Reporting & evidence (`src/support/hooks.js`)
 On failure the hook attaches a full-page screenshot, the page HTML, the URL and browser console errors.
-Data-driven steps log the exact record used. Optional screenshots on every step, videos and Playwright
-traces can be enabled through env vars. Allure groups results by feature, shows the environment
-(browser, version, URL) and, in CI, keeps trend history across runs.
+Data-driven steps log the exact record used. Screenshots after every step can be turned on with
+`SCREENSHOT_ON_PASS=true`. Allure groups results by feature and shows the environment (browser,
+version, URL). In CI the results of all three browsers are merged into one report.
 
 ## Changes made to the application under test
 NexaBank comes from an earlier Information Security assignment, where it had deliberately vulnerable

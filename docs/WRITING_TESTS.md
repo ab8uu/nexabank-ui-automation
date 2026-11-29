@@ -42,7 +42,7 @@ The Examples table lists record keys. The step loads the full record from the na
       | salary_all  |
       | no_match    |
 ```
-Source names: `excel` (sheet name), `db` (table name), `redis` (dataset), `json` (top-level key).
+Source names: `excel` (sheet name), `db` (table name), `redis` (dataset).
 See [TEST_DATA.md](TEST_DATA.md).
 
 ### Tags
@@ -50,7 +50,7 @@ See [TEST_DATA.md](TEST_DATA.md).
 |---|---|
 | `@smoke` | critical-path checks; run on every PR |
 | `@security` | access control, CSRF, output encoding |
-| `@data-excel` / `@data-db` / `@data-redis` / `@data-json` | which data source the scenario uses |
+| `@data-excel` / `@data-db` / `@data-redis` | which data source the scenario uses |
 | `@resetdb` | changes data, so the DB is reset before the scenario |
 | `@wip` | work in progress, excluded from the `regression` profile |
 
@@ -106,5 +106,3 @@ npm run report                                  # open the Allure report
 ## 5. Debugging a failure
 1. Open the Allure report. The failed step has a screenshot, the page HTML and the URL attached.
 2. Re-run headed and slowed down: `npm run test:headed -- --name "<scenario name>"`.
-3. Record a trace: `RECORD_TRACE=true npx cucumber-js --name "..."`, then
-   `npx playwright show-trace reports/traces/<id>.zip`.

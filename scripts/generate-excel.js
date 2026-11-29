@@ -24,6 +24,20 @@ const SHEETS = {
     ['duplicate', 'zara', 'Zara Again', 'zara2@nexabank.test', 'Secret123', 'Secret123', 'Username is already taken.'],
     ['missing_name', 'noname', '', 'noname@nexabank.test', 'Secret123', 'Secret123', 'Full name is required.'],
   ],
+  Users: [
+    ['key', 'username', 'password', 'fullName', 'account', 'balance', 'role'],
+    ['zara', 'zara', 'Password123', 'Zara Khan', 'NEXA-0001-ZARA', '5200.00', 'customer'],
+    ['ali', 'ali', 'Hunter2!', 'Ali Ahmed', 'NEXA-0002-ALI', '1800.50', 'customer'],
+    ['admin', 'admin', 'Admin@2026', 'Site Admin', 'NEXA-0003-ADMIN', '99000.00', 'admin'],
+  ],
+  Support: [
+    ['key', 'subject', 'body', 'expected', 'message'],
+    ['card_query', 'Card', 'My card was declined at a shop.', 'success', 'Message sent to support.'],
+    ['transfer_query', 'Transfer', 'A transfer is still pending.', 'success', 'Message sent to support.'],
+    ['html_payload', 'Other', "<script>alert('xss')</script>", 'success', 'Message sent to support.'],
+    ['empty_body', 'Account', '', 'failure', 'Message cannot be empty.'],
+    ['no_subject', '', 'Hello there', 'failure', 'Please choose a subject.'],
+  ],
   Search: [
     ['key', 'term', 'type', 'expectedCount'],
     ['salary_all', 'salary', 'all', '2'],

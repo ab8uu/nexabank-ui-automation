@@ -28,7 +28,7 @@ Feature: Navigation and dashboard
       | Support   | support   | Support   |
       | Dashboard | dashboard | Dashboard |
 
-  @data-json
+  @data-excel
   Scenario Outline: Dashboard shows the right account details - <user>
     Given I am logged in as "<user>"
     Then the dashboard should show the account number and balance for "<user>"
